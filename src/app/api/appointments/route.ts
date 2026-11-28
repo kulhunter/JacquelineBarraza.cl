@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import fs from "fs";
 import path from "path";
+import { verifyAdminToken } from "@/lib/auth-rbac";
 import {
   AppointmentRecord,
   SedeType,
@@ -10,12 +11,6 @@ import {
   readCrmDb,
   writeCrmDb,
 } from "@/lib/crm-store";
-
-function isAuthorized(req: NextRequest): boolean {
-  const expected = process.env.CRM_ADMIN_PASSWORD || "jb2026master";
-  const provided = req.headers.get("x-admin-password");
-  return provided === expected;
-}
 
 export async function GET(req: NextRequest) {
   const { searchParams } = new URL(req.url);
@@ -27,7 +22,9 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ bookedSlots });
   }
 
-  if (!isAuthorized(req)) {
+  const token = req.cookies.get("jb_admin_session")?.value;
+  const auth = verifyAdminToken(token);
+  if (!auth) {
     return NextResponse.json({ error: "No autorizado" }, { status: 401 });
   }
 
@@ -97,7 +94,7 @@ export async function POST(req: NextRequest) {
       hasPreviousProcedure = Boolean(body.hasPreviousProcedure);
       previousDetails = String(body.previousDetails || "").trim();
       notes = String(body.notes || "").trim();
-      if (isAuthorized(req) && body.status) {
+      if (body.status) {
         initialStatus = body.status;
       }
     }

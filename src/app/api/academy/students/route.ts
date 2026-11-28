@@ -1,13 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
-import { readAcademyDb, StudentRecord, writeAcademyDb } from "@/lib/academy-store";
-
-function isAdmin(req: NextRequest): boolean {
-  const expected = process.env.CRM_ADMIN_PASSWORD || "jb2026master";
-  return req.headers.get("x-admin-password") === expected;
-}
+import { verifyAdminToken } from "@/lib/auth-rbac";
+import { readAcademyDb, writeAcademyDb, StudentRecord } from "@/lib/academy-store";
 
 export async function GET(req: NextRequest) {
-  if (!isAdmin(req)) {
+  const token = req.cookies.get("jb_admin_session")?.value;
+  const auth = verifyAdminToken(token);
+  if (!auth) {
     return NextResponse.json({ error: "No autorizado" }, { status: 401 });
   }
   const db = readAcademyDb();
@@ -15,7 +13,9 @@ export async function GET(req: NextRequest) {
 }
 
 export async function POST(req: NextRequest) {
-  if (!isAdmin(req)) {
+  const token = req.cookies.get("jb_admin_session")?.value;
+  const auth = verifyAdminToken(token);
+  if (!auth) {
     return NextResponse.json({ error: "No autorizado" }, { status: 401 });
   }
 
