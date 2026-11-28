@@ -32,8 +32,32 @@ export default function Navbar() {
           <Link href="/premios">Premios</Link>
           <Link href="/certificaciones">Certificaciones</Link>
           <Link href="/jb-academy">JB Academy</Link>
-          <Link href="/academia" style={{ color: "var(--rose-light)" }}>Portal Alumnas</Link>
-          <Link href="/admin">CRM</Link>
+          <Link
+            href="/academia"
+            style={{
+              color: "var(--rose-light)",
+              fontWeight: 700,
+              padding: "0.25rem 0.6rem",
+              borderRadius: "0.35rem",
+              background: "var(--rose-gold-subtle)",
+              border: "1px solid var(--rose-border)",
+            }}
+          >
+            🎓 Ingresar a Academia
+          </Link>
+          <Link
+            href="/admin"
+            style={{
+              color: "var(--white-90)",
+              fontWeight: 600,
+              padding: "0.25rem 0.55rem",
+              borderRadius: "0.35rem",
+              background: "rgba(255, 255, 255, 0.04)",
+              border: "1px solid rgba(255, 255, 255, 0.12)",
+            }}
+          >
+            ⚙️ Admin Panel
+          </Link>
         </nav>
 
         <div style={{ display: "flex", alignItems: "center", gap: "0.6rem" }}>
