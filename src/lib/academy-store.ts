@@ -51,21 +51,7 @@ export function verifyStudentToken(token: string | undefined): string | null {
 
 function getSeedAcademyDb(): AcademyDatabase {
   return {
-    students: [
-      {
-        id: "ALU-1001",
-        name: "Sofía Méndez (Demo Alumna)",
-        email: "alumna@ejemplo.cl",
-        accessKey: "JB-ALUMNA-2026",
-        enrolledCourses: ["visagismo-compas-aureo", "microblading-metodo-winart"],
-        completedLessons: {
-          "visagismo-compas-aureo": ["vis-1", "vis-2", "vis-3"],
-        },
-        quizAttempts: {},
-        certificates: [],
-        createdAt: new Date().toISOString(),
-      },
-    ],
+    students: [],
   };
 }
 

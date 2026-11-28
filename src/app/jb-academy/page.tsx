@@ -60,6 +60,91 @@ export default function AcademyPage() {
         </div>
       </section>
 
+      {/* TALLERES PRESENCIALES Y MENTORÍA VIP */}
+      <section className="section-padding" style={{ borderTop: "1px solid var(--rose-border)" }}>
+        <div className="container">
+          <div className="text-center" style={{ maxWidth: "660px", margin: "0 auto 2.75rem" }}>
+            <span className="tag-luxury">Formación Presencial · Santiago &amp; Regiones</span>
+            <h2 className="h2-editorial">Talleres Presenciales &amp; Mentoría VIP</h2>
+            <p style={{ fontSize: "0.88rem", color: "var(--white-65)", marginTop: "0.6rem" }}>
+              Entrena mano a mano con la Campeona #1 de WinArt en sesiones prácticas intensivas sobre látex o modelo real.
+            </p>
+            <div className="div-gold-line" />
+          </div>
+
+          <div className="grid-2">
+            <article className="card-frosted" style={{ borderColor: "var(--rose-gold)", display: "flex", flexDirection: "column", justifyContent: "space-between", gap: "1.25rem" }}>
+              <div>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "0.5rem", marginBottom: "0.75rem" }}>
+                  <span className="pill-badge">🔥 Promo Lanzamiento</span>
+                  <span style={{ fontSize: "0.75rem", color: "var(--white-65)" }}>8 Horas Intensivas</span>
+                </div>
+                <h3 style={{ fontFamily: "var(--font-serif)", fontSize: "1.35rem", color: "#FFF", marginBottom: "0.5rem" }}>
+                  Latex Day Presencial 8H
+                </h3>
+                <p style={{ fontSize: "0.86rem", color: "var(--white-65)", lineHeight: 1.7, marginBottom: "1rem" }}>
+                  Jornada práctica intensiva enfocada en profundidad exacta, ángulo de la pluma/dermógrafo, conexión de vellos y trazos hiperrealistas en látex de alta densidad con corrección en vivo de Jacqueline.
+                </p>
+                <ul style={{ listStyle: "none", display: "flex", flexDirection: "column", gap: "0.4rem", fontSize: "0.8rem", color: "var(--white-90)" }}>
+                  <li>✔ Materiales de práctica e insumos incluidos durante la jornada</li>
+                  <li>✔ Corrección postural, presión y diseño de arquitectura Phi</li>
+                  <li>✔ Diploma de participación JB Academy</li>
+                </ul>
+              </div>
+              <div style={{ borderTop: "1px solid var(--rose-border)", paddingTop: "1rem" }}>
+                <div style={{ display: "flex", alignItems: "baseline", gap: "0.75rem", marginBottom: "0.9rem" }}>
+                  <span style={{ fontSize: "1.5rem", fontWeight: 800, color: "var(--rose-light)" }}>$39.990 CLP</span>
+                  <span style={{ fontSize: "0.85rem", color: "var(--white-40)", textDecoration: "line-through" }}>$120.000 CLP</span>
+                </div>
+                <a
+                  href={`${SITE_CONFIG.whatsappBase}?text=${encodeURIComponent("Hola Jacqueline ✨ Quiero reservar cupo en el Latex Day Presencial 8H ($39.990 promo) de JB Academy.")}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-gold"
+                  style={{ width: "100%" }}
+                >
+                  Reservar Cupo Presencial
+                </a>
+              </div>
+            </article>
+
+            <article className="card-frosted" style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", gap: "1.25rem" }}>
+              <div>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "0.5rem", marginBottom: "0.75rem" }}>
+                  <span className="pill-badge">👑 1 a 1 Exclusivo</span>
+                  <span style={{ fontSize: "0.75rem", color: "var(--white-65)" }}>Modelo Real</span>
+                </div>
+                <h3 style={{ fontFamily: "var(--font-serif)", fontSize: "1.35rem", color: "#FFF", marginBottom: "0.5rem" }}>
+                  Mentoría VIP 1 a 1 en Modelo Real
+                </h3>
+                <p style={{ fontSize: "0.86rem", color: "var(--white-65)", lineHeight: 1.7, marginBottom: "1rem" }}>
+                  Perfeccionamiento personalizado junto a Jacqueline Barraza en su estudio de Providencia. Eliges la técnica (Microblading WinArt, Hair Strokes 2026 o Microlabial) y trabajas paso a paso sobre paciente real bajo supervisión clínica directa.
+                </p>
+                <ul style={{ listStyle: "none", display: "flex", flexDirection: "column", gap: "0.4rem", fontSize: "0.8rem", color: "var(--white-90)" }}>
+                  <li>✔ Diagnóstico de tus trabajos previos y corrección de vicios técnicos</li>
+                  <li>✔ Práctica guiada completa en modelo real + fotografía de portafolio</li>
+                  <li>✔ Seguimiento post-mentoría por 30 días vía WhatsApp directo</li>
+                </ul>
+              </div>
+              <div style={{ borderTop: "1px solid var(--rose-border)", paddingTop: "1rem" }}>
+                <p style={{ fontSize: "1.25rem", fontWeight: 800, color: "var(--rose-light)", marginBottom: "0.9rem" }}>
+                  Programa Personalizado · Consultar Cupos
+                </p>
+                <a
+                  href={`${SITE_CONFIG.whatsappBase}?text=${encodeURIComponent("Hola Jacqueline ✨ Me interesa la Mentoría VIP 1 a 1 en modelo real. Quisiera consultar fechas y valores.")}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-outline-gold"
+                  style={{ width: "100%" }}
+                >
+                  Consultar Disponibilidad VIP
+                </a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
       {/* CATÁLOGO DE 6 CURSOS */}
       <section id="cursos" className="section-padding bg-surface-dark">
         <div className="container">

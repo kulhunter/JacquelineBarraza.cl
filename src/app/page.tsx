@@ -27,10 +27,10 @@ export default function HomePage() {
       />
 
       {/* HERO MINIMALISTA CON TOQUE ARTÍSTICO (AGNES CECILE) */}
-      <section className="section-padding" style={{ paddingTop: "3.5rem", paddingBottom: "4rem" }}>
-        <div className="container">
+      <section className="section-padding watercolor-bleed" style={{ paddingTop: "3.5rem", paddingBottom: "4.5rem" }}>
+        <div className="container" style={{ position: "relative", zIndex: 1 }}>
           <div className="grid-2" style={{ alignItems: "center", gap: "3.5rem" }}>
-            <div>
+            <div className="reveal-up">
               <p className="tag-luxury">Providencia, Santiago · Jornadas en Antofagasta</p>
               <h1 className="h1-hero">
                 La alta costura de la mirada, <br />
@@ -60,20 +60,49 @@ export default function HomePage() {
             </div>
 
             <div className="text-center">
-              <div className="portrait-canvas-wrapper">
+              <div className="portrait-canvas-wrapper" style={{ position: "relative" }}>
                 <img
                   src="/images/jacqueline-barraza-master.png"
                   alt="Jacqueline Barraza especialista en microblading y micropigmentación en Providencia Santiago y Antofagasta"
                   style={{
                     width: "100%",
-                    maxWidth: "380px",
+                    maxWidth: "390px",
                     height: "auto",
-                    borderRadius: "1rem",
+                    borderRadius: "1.25rem",
                     display: "block",
                     margin: "0 auto",
                     border: "1px solid var(--rose-border)",
+                    boxShadow: "0 24px 60px rgba(0,0,0,0.5)",
                   }}
                 />
+                <div
+                  className="pill-badge"
+                  style={{
+                    position: "absolute",
+                    top: "1rem",
+                    left: "-0.75rem",
+                    zIndex: 2,
+                    background: "rgba(8,8,10,0.88)",
+                    backdropFilter: "blur(10px)",
+                    borderColor: "var(--rose-gold)",
+                  }}
+                >
+                  🏆 #1 WinArt 2026
+                </div>
+                <div
+                  className="pill-badge"
+                  style={{
+                    position: "absolute",
+                    bottom: "1.25rem",
+                    right: "-0.75rem",
+                    zIndex: 2,
+                    background: "rgba(8,8,10,0.88)",
+                    backdropFilter: "blur(10px)",
+                    borderColor: "var(--rose-gold)",
+                  }}
+                >
+                  ⭐ 5.0 Google · Triple Royal Artist
+                </div>
               </div>
             </div>
           </div>
@@ -205,6 +234,151 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* EL MÉTODO CLÍNICO JACQUELINE BARRAZA (4 PASOS) */}
+      <section className="section-padding bg-surface-dark watercolor-bleed">
+        <div className="container" style={{ position: "relative", zIndex: 1 }}>
+          <div style={{ maxWidth: "680px", margin: "0 auto 3.5rem", textAlign: "center" }}>
+            <span className="tag-luxury">Protocolo Exclusivo</span>
+            <h2 className="h2-editorial">El Método Clínico Jacqueline Barraza</h2>
+            <p style={{ fontSize: "0.9rem", color: "var(--white-65)", marginTop: "0.6rem", lineHeight: 1.7 }}>
+              Cuatro etapas diseñadas para garantizar simetría anatómica, estabilidad cromática y una cicatrización impecable.
+            </p>
+            <div className="div-gold-line" />
+          </div>
+
+          <div className="grid-4">
+            {[
+              {
+                step: "01",
+                title: "Visagismo & Compás Áureo",
+                desc: "Medición facial milimétrica con proporción Phi (1.618). Dibujamos el diseño previo a lápiz y no tocamos la piel hasta que apruebes el resultado frente al espejo.",
+              },
+              {
+                step: "02",
+                title: "Colorimetría Biocompatible",
+                desc: "Diagnóstico de subtono (frío, neutro o cálido) y fototipo de piel. Formulamos pigmentos certificados libres de metales pesados para evitar virajes a rojo o gris.",
+              },
+              {
+                step: "03",
+                title: "Micro-trazo Nanométrico",
+                desc: "Implantación superficial en epidermis/dermis papilar con presión controlada y material 100% estéril descartable, respetando la dirección real de tu vello.",
+              },
+              {
+                step: "04",
+                title: "Aftercare & Retoque Programado",
+                desc: "Te entregamos tu kit de cuidados post-tratamiento, seguimiento directo por WhatsApp y agendamiento automático de tu retoque entre el día 30 y 45.",
+              },
+            ].map((item) => (
+              <article key={item.step} className="minimal-card" style={{ display: "flex", flexDirection: "column", gap: "0.65rem" }}>
+                <span
+                  style={{
+                    fontFamily: "var(--font-serif)",
+                    fontSize: "2rem",
+                    fontWeight: 800,
+                    color: "var(--rose-light)",
+                    opacity: 0.85,
+                    lineHeight: 1,
+                  }}
+                >
+                  {item.step}
+                </span>
+                <h3 style={{ fontFamily: "var(--font-serif)", fontSize: "1.02rem", color: "#FFF" }}>{item.title}</h3>
+                <p style={{ fontSize: "0.82rem", color: "var(--white-65)", lineHeight: 1.7 }}>{item.desc}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ¿ERES CANDIDATA IDEAL? VS CONTRAINDICACIONES */}
+      <section className="section-padding">
+        <div className="container">
+          <div style={{ maxWidth: "680px", margin: "0 auto 3rem", textAlign: "center" }}>
+            <span className="tag-luxury">Seguridad Médica &amp; Transparencia</span>
+            <h2 className="h2-editorial">¿Eres Candidata Ideal?</h2>
+            <p style={{ fontSize: "0.9rem", color: "var(--white-65)", marginTop: "0.6rem" }}>
+              La excelencia clínica también significa saber cuándo recomendar esperar o derivar a evaluación previa.
+            </p>
+            <div className="div-gold-line" />
+          </div>
+
+          <div className="grid-2">
+            <div className="card-frosted" style={{ borderColor: "rgba(130, 214, 165, 0.25)" }}>
+              <span className="tag-luxury" style={{ color: "#82d6a5" }}>✔ Candidata Ideal</span>
+              <h3 style={{ fontFamily: "var(--font-serif)", fontSize: "1.2rem", marginBottom: "1rem" }}>
+                Tu piel está lista para el tratamiento si:
+              </h3>
+              <ul style={{ listStyle: "none", display: "flex", flexDirection: "column", gap: "0.7rem", fontSize: "0.85rem", color: "var(--white-90)" }}>
+                <li>✔ Buscas corregir asimetrías, calvas o pérdida de densidad por depilación excesiva o alopecia.</li>
+                <li>✔ Deseas despertar con cejas, ojos o labios definidos con acabado natural y sin maquillaje diario.</li>
+                <li>✔ No tienes procedimientos recientes o enviaste tu foto previa para evaluar si es posible cubrir o neutralizar.</li>
+                <li>✔ Puedes cumplir 7 días de cuidados post-tratamiento (evitar piscina, sauna, sol directo y maquillaje en la zona).</li>
+              </ul>
+            </div>
+
+            <div className="card-frosted" style={{ borderColor: "rgba(216, 155, 150, 0.35)" }}>
+              <span className="tag-luxury" style={{ color: "var(--rose-gold)" }}>✕ Contraindicaciones Temporales o Médicas</span>
+              <h3 style={{ fontFamily: "var(--font-serif)", fontSize: "1.2rem", marginBottom: "1rem" }}>
+                Debes postergar o consultar antes si presentas:
+              </h3>
+              <ul style={{ listStyle: "none", display: "flex", flexDirection: "column", gap: "0.7rem", fontSize: "0.85rem", color: "var(--white-65)" }}>
+                <li>✕ Embarazo o lactancia exclusiva (se recomienda esperar por cambios hormonales y retención de pigmento).</li>
+                <li>✕ Uso reciente de Isotretinoína (Roaccutan) en los últimos 6 meses o ácidos/retinoides activos en la zona.</li>
+                <li>✕ Diabetes descompensada, trastornos de coagulación, uso de anticoagulantes o tendencia severa a queloides.</li>
+                <li>✕ Dermatitis activa, heridas abiertas, herpes labial activo (en el caso de Microlabial) o quimioterapia en curso.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* GUÍA DE CICATRIZACIÓN DÍAS 1–30 */}
+      <section className="section-padding bg-surface-dark">
+        <div className="container">
+          <div style={{ maxWidth: "680px", margin: "0 auto 3rem", textAlign: "center" }}>
+            <span className="tag-luxury">Proceso Real Post-Sesión</span>
+            <h2 className="h2-editorial">Guía de Cicatrización: Días 1 al 30</h2>
+            <p style={{ fontSize: "0.9rem", color: "var(--white-65)", marginTop: "0.6rem" }}>
+              Conocer cada etapa evita sustos innecesarios y asegura que el pigmento fije en su tono exacto.
+            </p>
+            <div className="div-gold-line" />
+          </div>
+
+          <div className="grid-4">
+            {[
+              {
+                days: "Días 1 – 3",
+                phase: "Oxidación Inicial",
+                desc: "El tono se ve un 30% a 40% más intenso y definido por la oxidación superficial y leve inflamación. Es completamente normal.",
+              },
+              {
+                days: "Días 4 – 7",
+                phase: "Micro-descamación",
+                desc: "La piel comienza a regenerarse formando una película muy fina. Regla de oro: NO rascar ni retirar las cascaritas manualmente.",
+              },
+              {
+                days: "Días 8 – 14",
+                phase: "Efecto Fantasma",
+                desc: "La capa nueva de piel cubre el pigmento y puede parecer que se aclaró demasiado. Ten paciencia: el color está aflorando.",
+              },
+              {
+                days: "Días 15 – 30",
+                phase: "Tono Real & Retoque",
+                desc: "El pigmento estabiliza su color y suavidad definitiva. Entre el día 30 y 45 realizamos el retoque de perfeccionamiento.",
+              },
+            ].map((stage) => (
+              <div key={stage.days} className="minimal-card" style={{ borderTop: "2px solid var(--rose-gold)" }}>
+                <span className="pill-badge" style={{ marginBottom: "0.75rem" }}>{stage.days}</span>
+                <h3 style={{ fontFamily: "var(--font-serif)", fontSize: "1.05rem", color: "#FFF", marginBottom: "0.5rem" }}>
+                  {stage.phase}
+                </h3>
+                <p style={{ fontSize: "0.82rem", color: "var(--white-65)", lineHeight: 1.7 }}>{stage.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* POR QUÉ JACQUELINE: TRAYECTORIA EDITORIAL ESTILO GALERÍA */}
       <section className="section-padding bg-surface-dark">
         <div className="container">
@@ -217,45 +391,133 @@ export default function HomePage() {
             <div className="div-gold-line" />
           </div>
 
-          <div style={{ display: "flex", flexDirection: "column", gap: "1.75rem", maxWidth: "900px", margin: "0 auto" }}>
-            {AWARDS.slice(0, 5).map((a, i) => (
+          {/* Top 3 — Cards de campeona en grid */}
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
+              gap: "1.25rem",
+              marginBottom: "3rem",
+            }}
+          >
+            {AWARDS.filter((a) => a.highlight).map((a, i) => (
               <div
                 key={a.id}
                 style={{
-                  display: "grid",
-                  gridTemplateColumns: "50px 1fr auto",
-                  gap: "1.5rem",
-                  alignItems: "center",
-                  paddingBottom: "1.5rem",
-                  borderBottom: "1px solid rgba(255, 255, 255, 0.07)",
+                  borderRadius: "1.25rem",
+                  padding: "1.75rem 1.5rem",
+                  background:
+                    i === 0
+                      ? "linear-gradient(135deg, rgba(216,155,150,0.16) 0%, rgba(14,13,16,0.9) 70%)"
+                      : "linear-gradient(135deg, rgba(183,110,121,0.09) 0%, rgba(14,13,16,0.85) 70%)",
+                  border: i === 0 ? "1.5px solid var(--rose-gold)" : "1px solid var(--rose-border)",
+                  boxShadow:
+                    i === 0
+                      ? "0 20px 50px rgba(216,155,150,0.14)"
+                      : "0 8px 32px rgba(0,0,0,0.35)",
+                  position: "relative",
+                  overflow: "hidden",
                 }}
               >
-                <span style={{ fontFamily: "var(--font-serif)", fontSize: "1.5rem", fontWeight: 700, color: "var(--rose-light)", opacity: 0.7 }}>
-                  0{i + 1}
+                {/* Número fantasma de fondo */}
+                <span
+                  aria-hidden
+                  style={{
+                    position: "absolute",
+                    bottom: "0.75rem",
+                    right: "1rem",
+                    fontFamily: "var(--font-serif)",
+                    fontSize: "5rem",
+                    fontWeight: 900,
+                    color: i === 0 ? "rgba(216,155,150,0.09)" : "rgba(255,255,255,0.04)",
+                    lineHeight: 1,
+                    pointerEvents: "none",
+                    userSelect: "none",
+                  }}
+                >
+                  {["I", "II", "III"][i]}
                 </span>
+
+                <span className="pill-badge" style={{ fontSize: "0.65rem", padding: "0.2rem 0.65rem", marginBottom: "1rem", display: "inline-block" }}>
+                  {a.badge}
+                </span>
+                <p style={{ fontSize: "0.7rem", color: "var(--rose-light)", fontStyle: "italic", fontFamily: "var(--font-italic)", marginBottom: "0.5rem" }}>
+                  {a.event} · {a.year}
+                </p>
+                <h3 style={{ fontFamily: "var(--font-serif)", fontSize: "1.05rem", fontWeight: 700, color: "#FFF", lineHeight: 1.3, marginBottom: "0.75rem" }}>
+                  {a.title}
+                </h3>
+                <div style={{ height: "1px", background: "linear-gradient(90deg, var(--rose-gold), transparent)", marginBottom: "0.9rem", opacity: i === 0 ? 1 : 0.5 }} />
+                <a
+                  href={a.officialUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-outline-gold"
+                  style={{ fontSize: "0.68rem", padding: "0.4rem 0.85rem" }}
+                >
+                  {a.officialLabel} ↗
+                </a>
+              </div>
+            ))}
+          </div>
+
+          {/* Resto en timeline compacto */}
+          <div
+            style={{
+              borderLeft: "1px solid rgba(216,155,150,0.2)",
+              paddingLeft: "1.75rem",
+              display: "flex",
+              flexDirection: "column",
+              gap: "0",
+              maxWidth: "760px",
+              margin: "0 auto",
+            }}
+          >
+            {AWARDS.filter((a) => !a.highlight).map((a, i) => (
+              <div
+                key={a.id}
+                style={{
+                  position: "relative",
+                  paddingBottom: "1.75rem",
+                  display: "grid",
+                  gridTemplateColumns: "1fr auto",
+                  gap: "1.5rem",
+                  alignItems: "flex-start",
+                }}
+              >
+                <div
+                  aria-hidden
+                  style={{
+                    position: "absolute",
+                    left: "calc(-1.75rem - 4px)",
+                    top: "5px",
+                    width: "8px",
+                    height: "8px",
+                    borderRadius: "50%",
+                    background: "var(--rose-deep)",
+                    border: "2px solid var(--rose-border)",
+                  }}
+                />
                 <div>
-                  <div style={{ display: "flex", alignItems: "center", gap: "0.6rem", marginBottom: "0.2rem" }}>
-                    <span style={{ fontSize: "0.74rem", fontWeight: 700, color: "var(--rose-gold)" }}>{a.badge}</span>
-                    <span style={{ fontSize: "0.74rem", color: "var(--white-40)" }}>· {a.year}</span>
+                  <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem", alignItems: "center", marginBottom: "0.3rem" }}>
+                    <span className="pill-badge" style={{ fontSize: "0.62rem", padding: "0.18rem 0.55rem" }}>{a.badge}</span>
+                    <span style={{ fontSize: "0.7rem", color: "var(--rose-light)", fontStyle: "italic", fontFamily: "var(--font-italic)" }}>
+                      {a.event} · {a.year}
+                    </span>
                   </div>
-                  <h3 style={{ fontSize: "1.05rem", fontWeight: 700, color: "#FFF", marginBottom: "0.25rem" }}>
+                  <h3 style={{ fontFamily: "var(--font-serif)", fontSize: "0.98rem", fontWeight: 700, color: "#FFF", lineHeight: 1.3 }}>
                     {a.title}
                   </h3>
-                  <p style={{ fontSize: "0.82rem", color: "var(--white-65)" }}>
-                    {a.event} — {a.role}
-                  </p>
                 </div>
-                <div>
-                  <a
-                    href={a.officialUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn-outline-gold"
-                    style={{ fontSize: "0.72rem", padding: "0.45rem 0.9rem" }}
-                  >
-                    Verificar ↗
-                  </a>
-                </div>
+                <a
+                  href={a.officialUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-outline-gold"
+                  style={{ fontSize: "0.66rem", padding: "0.35rem 0.75rem", whiteSpace: "nowrap" }}
+                >
+                  {a.officialLabel} ↗
+                </a>
               </div>
             ))}
           </div>
