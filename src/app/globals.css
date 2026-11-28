@@ -1,0 +1,359 @@
+:root {
+  --obsidian: #08080a;
+  --surface-dark: #0e0d10;
+  --surface-card: rgba(18, 16, 20, 0.72);
+  --rose-gold: #d89b96;
+  --rose-light: #f0c9c5;
+  --rose-deep: #b76e79;
+  --rose-ink: rgba(216, 155, 150, 0.14);
+  --rose-border: rgba(216, 155, 150, 0.2);
+  --champagne-gold: #d89b96;
+  --gold-border: rgba(216, 155, 150, 0.32);
+  --charcoal-sketch: rgba(255, 255, 255, 0.08);
+  --white-pure: #ffffff;
+  --white-90: rgba(255, 255, 255, 0.92);
+  --white-65: rgba(255, 255, 255, 0.68);
+  --white-40: rgba(255, 255, 255, 0.42);
+  --font-serif: var(--font-cinzel), "Cinzel", serif;
+  --font-italic: var(--font-playfair), "Playfair Display", serif;
+  --font-sans: var(--font-montserrat), "Montserrat", sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+  background-color: var(--obsidian);
+  color: var(--white-pure);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  line-height: 1.65;
+  overflow-x: hidden;
+  background-color: var(--obsidian);
+  /* Textura acuarelada y salpicaduras etéreas estilo Agnes Cecile */
+  background-image: 
+    radial-gradient(ellipse 45% 35% at 80% 12%, rgba(216, 155, 150, 0.07) 0%, transparent 70%),
+    radial-gradient(ellipse 55% 45% at 15% 45%, rgba(183, 110, 121, 0.05) 0%, transparent 65%),
+    radial-gradient(ellipse 40% 30% at 75% 75%, rgba(240, 201, 197, 0.04) 0%, transparent 60%);
+  background-attachment: fixed;
+}
+
+a {
+  color: inherit;
+}
+
+.container {
+  width: 90%;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.section-padding {
+  padding: 5.5rem 0;
+}
+
+.bg-surface-dark {
+  background-color: var(--surface-dark);
+  border-top: 1px solid var(--charcoal-sketch);
+  border-bottom: 1px solid var(--charcoal-sketch);
+}
+
+.text-center { text-align: center; }
+.text-white { color: var(--white-pure); }
+.text-rose { color: var(--rose-gold); }
+.text-gold { color: var(--rose-light); }
+.text-dim { color: var(--white-65); }
+
+/* Guiño Agnes Cecile: Trazo caligráfico y contraste etéreo */
+.h1-hero {
+  font-family: var(--font-serif);
+  font-size: clamp(2.1rem, 4.4vw, 3.4rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  margin-bottom: 1rem;
+}
+
+.h1-hero .script-touch {
+  font-family: var(--font-italic);
+  font-weight: 600;
+  font-style: italic;
+  color: var(--rose-light);
+  letter-spacing: 0.01em;
+}
+
+.h2-editorial {
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 2.9vw, 2.2rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--white-pure);
+}
+
+.tag-luxury {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--rose-gold);
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+/* Divisor estilo pincelada / goteo etéreo */
+.div-gold-line {
+  width: 3.5rem;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--rose-gold) 40%, var(--rose-light) 60%, transparent);
+  margin: 1.2rem auto 2.5rem;
+  position: relative;
+}
+
+.div-gold-line::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 3px;
+  transform: translateX(-50%);
+  width: 3px;
+  height: 5px;
+  background: var(--rose-deep);
+  border-radius: 50%;
+  opacity: 0.6;
+}
+
+/* Botones con brillo sutil y curvas suaves */
+.btn-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: linear-gradient(135deg, var(--rose-light) 0%, var(--rose-gold) 60%, var(--rose-deep) 100%);
+  color: #08080a;
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.03em;
+  padding: 0.85rem 1.6rem;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  transition: opacity 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-gold:hover {
+  opacity: 0.94;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 28px rgba(216, 155, 150, 0.25);
+}
+
+.btn-outline-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: rgba(255, 255, 255, 0.015);
+  color: var(--rose-light);
+  font-weight: 600;
+  font-size: 0.8rem;
+  letter-spacing: 0.03em;
+  padding: 0.82rem 1.45rem;
+  border-radius: 999px;
+  border: 1px solid var(--rose-border);
+  cursor: pointer;
+  text-decoration: none;
+  backdrop-filter: blur(8px);
+  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.btn-outline-gold:hover {
+  border-color: var(--rose-gold);
+  background: var(--rose-ink);
+  color: #ffffff;
+}
+
+/* Tarjetas traslúcidas estilo lienzo sobre carbón */
+.minimal-card,
+.card-frosted {
+  background: var(--surface-card);
+  border: 1px solid var(--rose-border);
+  border-radius: 1rem;
+  padding: 1.85rem;
+  backdrop-filter: blur(14px);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.25);
+  transition: border-color 0.25s ease, transform 0.25s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.minimal-card::before {
+  content: "";
+  position: absolute;
+  top: -20px;
+  right: -20px;
+  width: 80px;
+  height: 80px;
+  background: radial-gradient(circle, rgba(216, 155, 150, 0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.minimal-card:hover {
+  border-color: rgba(216, 155, 150, 0.45);
+  transform: translateY(-2px);
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  gap: 2.25rem;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 1.65rem;
+}
+
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.25rem;
+}
+
+.pill-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: var(--rose-ink);
+  border: 1px solid var(--rose-border);
+  color: var(--rose-light);
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+/* Marco de retrato con halo de acuarela difuminada (Agnes Cecile) */
+.portrait-canvas-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+.portrait-canvas-wrapper::before {
+  content: "";
+  position: absolute;
+  inset: -15px;
+  background: radial-gradient(circle at 50% 40%, rgba(216, 155, 150, 0.22) 0%, rgba(183, 110, 121, 0.1) 45%, transparent 70%);
+  filter: blur(20px);
+  z-index: 0;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.portrait-canvas-wrapper img {
+  position: relative;
+  z-index: 1;
+}
+
+/* Navbar */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  background: rgba(8, 8, 10, 0.85);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.nav-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 0;
+}
+
+.brand-mono {
+  width: 2.15rem;
+  height: 2.15rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--rose-light), var(--rose-deep));
+  color: #08080a;
+  font-family: var(--font-serif);
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  box-shadow: 0 4px 12px rgba(216, 155, 150, 0.2);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--white-65);
+}
+
+.nav-links a {
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover {
+  color: var(--rose-light);
+}
+
+@media (max-width: 960px) {
+  .nav-links {
+    display: none;
+  }
+}
+
+/* Forms */
+.input-luxury {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 0.55rem;
+  padding: 0.75rem 0.9rem;
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  outline: none;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.input-luxury:focus {
+  border-color: var(--rose-gold);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.input-luxury option {
+  background: #121014;
+  color: #ffffff;
+}
+
+/* Print certificate */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+}
